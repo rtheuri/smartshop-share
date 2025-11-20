@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Cart</h2>
+{% if cart_items %}
+    <ul>
+        {% for item in cart_items %}
+            <li>{{ item.product.name }} x {{ item.quantity }}</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'checkout' %}">Proceed to Checkout</a></p>
+{% else %}
+    <p>Your cart is currently empty.</p>
+{% endif %}
+{% endblock %}

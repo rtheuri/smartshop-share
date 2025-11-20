@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="feature-box" style="max-width: 400px; margin: 50px auto;">
+    <h2 style="color:#003366;">Login to SmartShop</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="text-align: left; margin-bottom: 15px;">
+            <label>Username:</label><br>
+            <input type="text" name="username" required 
+                   style="width: 100%; padding: 10px; border-radius: 5px;">
+        </div>
+
+        <div style="text-align: left; margin-bottom: 15px;">
+            <label>Password:</label><br>
+            <input type="password" name="password" required
+                   style="width: 100%; padding: 10px; border-radius: 5px;">
+        </div>
+
+        {% if form.non_field_errors %}
+            <p style="color:red; font-size:14px;">{{ form.non_field_errors }}</p>
+        {% endif %}
+
+        <button class="btn" type="submit" style="width: 100%;">Login</button>
+
+        <p style="margin-top:15px;">
+            Don't have an account?
+            <a href="{% url 'register' %}" style="color:#003366; font-weight:bold;">Register</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartShop</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+<header>
+    <h1>🛍️ Welcome to SmartShop</h1>
+
+    <!-- Navigation Buttons -->
+    <a class="btn" href="{% url 'home' %}">Home</a>
+    <a class="btn" href="{% url 'products' %}">Products</a>
+    <a class="btn" href="{% url 'cart' %}">Cart</a>
+    <a class="btn" href="{% url 'checkout' %}">Checkout</a>
+    <a class="btn" href="{% url 'orders' %}">My Orders</a>
+
+    <!-- Authentication Buttons -->
+    {% if user.is_authenticated %}
+        <span style="color:white; margin-left:15px;">Welcome, {{ user.username }}</span>
+        <a class="btn" href="{% url 'logout' %}">Logout</a>
+    {% else %}
+        <a class="btn" href="{% url 'login' %}">Login</a>
+        <a class="btn" href="{% url 'register' %}">Register</a>
+    {% endif %}
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <hr>
+    <p>&copy; 2025 SmartShop — All rights reserved.</p>
+</footer>
+
+</body>
+</html>

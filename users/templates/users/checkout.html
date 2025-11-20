@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Checkout</h2>
+<p>Review your order and select your payment method.</p>
+<form>
+    <label><input type="radio" name="payment" checked> M-Pesa</label><br>
+    <label><input type="radio" name="payment"> Credit Card</label><br><br>
+    <button>Confirm Payment</button>
+</form>
+{% endblock %}

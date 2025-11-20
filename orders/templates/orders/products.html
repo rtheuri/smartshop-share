@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Our Products</h2>
+<ul>
+    {% for product in products %}
+        <li>
+            <strong>{{ product.name }}</strong> — Ksh {{ product.price }}<br>
+            {{ product.description|truncatewords:15 }}<br>
+            <button>Add to Cart</button>
+        </li>
+    {% empty %}
+        <p>No products yet. Add some from the admin panel.</p>
+    {% endfor %}
+</ul>
+{% endblock %}
